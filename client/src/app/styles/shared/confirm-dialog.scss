@@ -1,0 +1,23 @@
+.confirm-dialog__backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  background: var(--color-overlay-black);
+}
+
+.confirm-dialog {
+  display: grid;
+  gap: var(--space-8);
+  width: min(100%, 28rem);
+  padding: var(--space-10);
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-6);
+}
+

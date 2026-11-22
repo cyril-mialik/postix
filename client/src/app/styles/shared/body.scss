@@ -1,0 +1,10 @@
+.body {
+  display: flex;
+}
+
+.body__container {
+  flex: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}

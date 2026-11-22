@@ -1,0 +1,84 @@
+.create-post {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-block);
+}
+
+.create-post__label {
+  color: var(--color-main-blue);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.create-post__input,
+.create-post__textarea {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: var(--space-input-y) var(--space-input-x);
+  color: var(--color-main-blue);
+  background: var(--color-main-white);
+  border: 1px solid var(--color-main-blue);
+  border-radius: 0;
+  font: inherit;
+}
+
+.create-post__textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.create-post__input:focus,
+.create-post__textarea:focus {
+  border-color: var(--color-main-blue);
+  outline: var(--outline-focus) solid var(--color-blue-24);
+}
+
+.create-post__actions {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: 0.35rem;
+}
+
+.create-post__buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-5);
+}
+
+.create-post__buttons button {
+  white-space: nowrap;
+}
+
+.create-post__hint {
+  color: var(--color-blue-76);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.create-post__error,
+.post-feed__error,
+.profile__error,
+.post-detail__error {
+  line-height: 1.45;
+}
+
+.create-post-page__body .body__container {
+  position: relative;
+  width: 100%;
+}
+
+.create-post-page__content {
+  display: grid;
+  align-content: start;
+  gap: var(--page-gap);
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .create-post__actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,20 @@
+.post-feed {
+  display: grid;
+  gap: var(--space-9);
+}
+
+.post-feed__status,
+.post-feed__empty {
+  padding: var(--space-10);
+  color: var(--color-main-blue);
+  line-height: 1.5;
+}
+
+.post-feed__more {
+  justify-self: center;
+}
+
+.post-feed__item {
+  display: grid;
+  gap: var(--space-3);
+}
