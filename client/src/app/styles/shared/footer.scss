@@ -1,10 +1,11 @@
-.head {
+.footer {
   display: flex;
 }
 
-.head__container {
+.footer__container {
   flex: auto;
   position: relative;
   display: flex;
   flex-direction: column;
 }
+

@@ -6,10 +6,7 @@ use postix_core::post::PostPublicationStatus;
 use crate::{
     entities::post::post_api,
     features::auth::AuthContext,
-    shared::{
-        block::{Block, Tag},
-        confirm_dialog::ConfirmDialog,
-    },
+    shared::ui::{block::Block, confirm_dialog::ConfirmDialog},
 };
 
 #[derive(Properties, PartialEq)]
@@ -145,7 +142,7 @@ pub fn create_post_form(props: &CreatePostFormProps) -> Html {
 
     html! {
         <>
-            <Block tag={Tag::Form} classes="create-post" onsubmit={on_submit}>
+            <Block classes="create-post">
                 <label class="create-post__label" for="post-title">{"Title"}</label>
                 <input
                     id="post-title"

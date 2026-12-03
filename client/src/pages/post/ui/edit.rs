@@ -7,8 +7,9 @@ use postix_core::{post::PostResponse, user::UserResponse};
 use crate::{
     app::Route,
     entities::{post::post_api, user::user_api},
-    features::{auth::AuthContext, edit_post::EditPostForm, main_menu::MainMenu},
-    shared::{block::Block, body::Body, intro::Intro, wrapper::Wrapper},
+    features::{auth::AuthContext, edit_post::EditPostForm},
+    shared::ui::{block::Block, intro::Intro, page::Page},
+    widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar},
 };
 
 #[derive(Properties, PartialEq)]
@@ -81,33 +82,34 @@ pub fn post_edit(props: &PostEditProps) -> Html {
     };
 
     html! {
-        <Wrapper classes="page create-post-page">
-            <MainMenu classes="page__head" />
-            <Body classes="page__body create-post-page__body">
-                <div class="create-post-page__content">
-                    <Intro
-                        classes="page__intro"
-                        subtitle="YOUR STORY"
-                        title="Edit your story"
-                        description="Make changes to your story and update it for your readers."
+        <Page
+            classes="page"
+            header={html! { <Navbar classes="page__navbar" /> }}
+            footer={html! { <Foobar classes="page__foobar" /> }}
+        >
+            <div class="create-post-page__content">
+                <Intro
+                    classes="page__intro"
+                    subtitle="YOUR STORY"
+                    title="Edit your story"
+                    description="Make changes to your story and update it for your readers."
+                />
+                if *loading {
+                    <Block><p role="status">{"Loading story..."}</p></Block>
+                }
+                if let Some(message) = &*error {
+                    <Block classes="post-detail__error block--error">
+                        <p role="alert">{message}</p>
+                    </Block>
+                }
+                if let Some(post) = &*post {
+                    <EditPostForm
+                        post={post.clone()}
+                        on_saved={on_saved.clone()}
+                        on_cancel={on_cancel.clone()}
                     />
-                    if *loading {
-                        <Block><p role="status">{"Loading story..."}</p></Block>
-                    }
-                    if let Some(message) = &*error {
-                        <Block classes="post-detail__error block--error">
-                            <p role="alert">{message}</p>
-                        </Block>
-                    }
-                    if let Some(post) = &*post {
-                        <EditPostForm
-                            post={post.clone()}
-                            on_saved={on_saved.clone()}
-                            on_cancel={on_cancel.clone()}
-                        />
-                    }
-                </div>
-            </Body>
-        </Wrapper>
+                }
+            </div>
+        </Page>
     }
 }

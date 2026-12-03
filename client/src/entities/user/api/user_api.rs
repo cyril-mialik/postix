@@ -2,7 +2,7 @@ use gloo_net::http::{Request, Response};
 use postix_core::user::{UpdateProfileRequest, UserResponse};
 use serde::Deserialize;
 
-use crate::shared::ApiError;
+use crate::shared::api::errors::ApiError;
 
 const PROFILE_URL: &str = "/api/me";
 

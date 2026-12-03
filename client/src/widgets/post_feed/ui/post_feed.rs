@@ -1,12 +1,10 @@
-use std::time::{SystemTime, UNIX_EPOCH};
-
 use wasm_bindgen_futures::spawn_local;
 use yew::prelude::*;
 
 use crate::{
-    entities::post::{matches_query_in_field, post_api, PostCard, SearchField},
+    entities::post::{PostCard, SearchField, matches_query_in_field, post_api},
     features::{auth::AuthContext, post_actions::PostActions},
-    shared::block::Block,
+    shared::ui::block::Block,
 };
 
 const PAGE_SIZE: usize = 20;
@@ -130,10 +128,7 @@ pub fn post_feed(props: &PostFeedProps) -> Html {
     };
 
     let query = props.query.trim();
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|duration| duration.as_secs() as i64)
-        .unwrap_or(0);
+    let now = chrono::Utc::now().timestamp();
     let cutoff = match props.period.as_str() {
         "day" => Some(now - 60 * 60 * 24),
         "week" => Some(now - 60 * 60 * 24 * 7),
@@ -157,7 +152,7 @@ pub fn post_feed(props: &PostFeedProps) -> Html {
         visible_posts.sort_by(|left, right| right.created_at.cmp(&left.created_at));
     }
     html! {
-        <section class="post-feed" aria-label="Posts">
+        <Block classes="post-feed">
             if *loading {
                 <Block classes="post-feed__status">
                     <p role="status">{"Loading stories..."}</p>
@@ -193,6 +188,6 @@ pub fn post_feed(props: &PostFeedProps) -> Html {
                     {if *loading_more { "Loading..." } else { "Load more stories" }}
                 </button>
             }
-        </section>
+        </Block>
     }
 }

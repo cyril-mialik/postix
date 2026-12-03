@@ -5,7 +5,7 @@ use postix_core::review::{
 };
 use serde::Deserialize;
 
-use crate::shared::ApiError;
+use crate::shared::api::errors::ApiError;
 
 const API_URL: &str = "/api";
 

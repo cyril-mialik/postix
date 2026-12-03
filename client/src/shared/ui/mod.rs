@@ -1,10 +1,14 @@
 pub mod block;
-pub mod body;
 pub mod button;
 pub mod confirm_dialog;
-pub mod head;
+pub mod content;
+pub mod copyright;
+pub mod footer;
+pub mod header;
 pub mod input;
 pub mod intro;
 pub mod link;
 pub mod menu;
+pub mod page;
+pub mod select;
 pub mod wrapper;

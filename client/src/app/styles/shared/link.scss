@@ -7,6 +7,11 @@
   user-select: none;
 }
 
+.link--active {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .link:hover {
   color: var(--color-blue);
   text-decoration: underline;

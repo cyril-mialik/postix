@@ -5,17 +5,10 @@ use yew_router::prelude::*;
 use postix_core::{post::PostResponse, user::UserResponse};
 
 use crate::{
-    app::Route,
-    entities::post::{content_text, post_api},
-    entities::user::user_api,
-    features::{auth::AuthContext, main_menu::MainMenu, rate_post::PostRating},
-    shared::{
-        block::{Block, Tag},
-        body::Body,
-        confirm_dialog::ConfirmDialog,
-        wrapper::Wrapper,
-    },
-    widgets::review_section::ReviewSection,
+    app::Route, entities::{
+        post::{content_text, post_api},
+        user::user_api,
+    }, features::{auth::AuthContext, rate_post::PostRating}, shared::ui::{block::Block, confirm_dialog::ConfirmDialog, copyright::Copyright, page::Page}, widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar, review_section::ReviewSection},
 };
 
 #[derive(Properties, PartialEq)]
@@ -126,58 +119,59 @@ pub fn post(props: &PostDetailProps) -> Html {
     };
 
     html! {
-        <Wrapper classes="page post-detail">
-            <MainMenu classes="page__head post-detail__head" />
-            <Body classes="page__body post-detail__body">
-                if *loading {
-                    <Block classes="post-detail__status">
-                        <p role="status">{"Loading story..."}</p>
-                    </Block>
-                }
-                if let Some(message) = &*error {
-                    <Block classes="post-detail__error block--error">
-                        <p role="alert">{message}</p>
-                    </Block>
-                }
-                if let Some(post) = &*post {
-                    <div class="post-detail__content-wrapper">
-                        <Block tag={Tag::Article} classes="post-detail__article">
-                            <p class="post-detail__eyebrow">{"STORY"}</p>
-                            if post.status == "draft" {
-                                <p class="post-detail__draft-label">{"DRAFT · ONLY YOU CAN SEE THIS STORY"}</p>
-                            }
-                            <div class="post-detail__actions">
-                                if current_user.as_ref().is_some_and(|user| user.id == post.author_id) {
-                                    <button class="action--blue" type="button" onclick={on_edit_post}>
-                                        {"Edit story"}
-                                    </button>
-                                    <button class="action--red" type="button" onclick={on_open_post_delete}>
-                                        {"Delete story"}
-                                    </button>
-                                }
-                            </div>
-                            <h1 class="post-detail__title">{post.title.clone()}</h1>
-                            <p class="post-detail__meta">
-                                {format!("By @{} · {}", &post.author_id.to_string()[..8], post.created_at.format("%b %d, %Y"))}
-                            </p>
-                            <div class="post-detail__content">{content_text(post)}</div>
-                            <div class="post-detail__tags">
-                                {for post.tags.iter().map(|tag| html! {
-                                    <span class="post-card__tag" key={tag.id.to_string()}>{format!("#{}", tag.name)}</span>
-                                })}
-                            </div>
-                        </Block>
-                        if post.status == "published" {
-                            <PostRating
-                                post_id={props.id.clone()}
-                                rating_sum={post.rating_sum}
-                                rating_count={post.rating_count}
-                            />
-                            <ReviewSection post_id={props.id.clone()} />
+        <Page
+            classes="page"
+            header={html! { <Navbar classes="page__navbar" /> }}
+            footer={html! { <Foobar classes="page__foobar" /> }}
+        >
+            if *loading {
+                <Block classes="post-detail__status">
+                    <p role="status">{"Loading story..."}</p>
+                </Block>
+            }
+            if let Some(message) = &*error {
+                <Block classes="post-detail__error block--error">
+                    <p role="alert">{message}</p>
+                </Block>
+            }
+            if let Some(post) = &*post {
+                <div class="post-detail__content-wrapper">
+                    <Block classes="post-detail__article">
+                        <p class="post-detail__eyebrow">{"STORY"}</p>
+                        if post.status == "draft" {
+                            <p class="post-detail__draft-label">{"DRAFT · ONLY YOU CAN SEE THIS STORY"}</p>
                         }
-                    </div>
-                }
-            </Body>
+                        <div class="post-detail__actions">
+                            if current_user.as_ref().is_some_and(|user| user.id == post.author_id) {
+                                <button class="action--blue" type="button" onclick={on_edit_post}>
+                                    {"Edit story"}
+                                </button>
+                                <button class="action--red" type="button" onclick={on_open_post_delete}>
+                                    {"Delete story"}
+                                </button>
+                            }
+                        </div>
+                        <h1 class="post-detail__title">{post.title.clone()}</h1>
+                        <p class="post-detail__meta">
+                            {format!("By @{} · {}", &post.author_id.to_string()[..8], post.created_at.format("%b %d, %Y"))}
+                        </p>
+                        <div class="post-detail__content">{content_text(post)}</div>
+                        <div class="post-detail__tags">
+                            {for post.tags.iter().map(|tag| html! {
+                                <span class="post-card__tag" key={tag.id.to_string()}>{format!("#{}", tag.name)}</span>
+                            })}
+                        </div>
+                    </Block>
+                    if post.status == "published" {
+                        <PostRating
+                            post_id={props.id.clone()}
+                            rating_sum={post.rating_sum}
+                            rating_count={post.rating_count}
+                        />
+                        <ReviewSection post_id={props.id.clone()} />
+                    }
+                </div>
+            }
             if *confirming_post_delete {
                 <ConfirmDialog
                     title="Delete this story?"
@@ -189,6 +183,6 @@ pub fn post(props: &PostDetailProps) -> Html {
                     on_cancel={on_cancel_post_delete.clone()}
                 />
             }
-        </Wrapper>
+        </Page>
     }
 }

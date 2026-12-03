@@ -3,7 +3,7 @@ use yew::prelude::*;
 
 use postix_core::user::UserResponse;
 
-use crate::{entities::user::user_api, features::auth::AuthContext, shared::block::Block};
+use crate::{entities::user::user_api, features::auth::AuthContext, shared::ui::block::Block};
 
 #[derive(Properties, PartialEq)]
 pub struct EditProfileFormProps {
@@ -141,7 +141,7 @@ pub fn edit_profile_form(props: &EditProfileFormProps) -> Html {
                 oninput={on_avatar}
             />
             if let Some(message) = &*error {
-                <Block classes="profile__error block--error" role="alert">
+                <Block classes="profile__error block--error">
                     <p>{message}</p>
                 </Block>
             }

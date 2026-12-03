@@ -4,7 +4,7 @@ use super::super::{
     api::auth_api::{self, RefreshError},
     lib::storage,
 };
-use crate::shared::ApiError;
+use crate::shared::api::errors::ApiError;
 use wasm_bindgen_futures::spawn_local;
 use yew::prelude::*;
 

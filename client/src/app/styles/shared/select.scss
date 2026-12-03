@@ -1,0 +1,113 @@
+.select {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.select__label {
+  color: var(--color-main-blue);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.select__control {
+  position: relative;
+  width: 100%;
+}
+
+.select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: var(--space-input-y) 2.5rem var(--space-input-y) var(--space-input-x);
+  color: var(--color-main-blue);
+  background-color: var(--color-main-white);
+  border: 1px solid var(--color-main-blue);
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.select__trigger:focus-visible {
+  border-color: var(--color-main-blue);
+  outline: var(--outline-focus) solid var(--color-blue-24);
+  outline-offset: 0;
+}
+
+.select__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select__indicator {
+  position: absolute;
+  top: 50%;
+  right: var(--space-5);
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--color-main-blue);
+  border-bottom: 2px solid var(--color-main-blue);
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 140ms ease;
+}
+
+.select__trigger[aria-expanded="true"] .select__indicator {
+  transform: translateY(-25%) rotate(225deg);
+}
+
+.select__listbox {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  display: grid;
+  width: 100%;
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: var(--space-1);
+  background-color: var(--color-main-white);
+  border: 2px solid var(--color-main-blue);
+  box-shadow: 0.25rem 0.25rem 0 var(--color-main-blue);
+}
+
+.select__listbox[hidden] {
+  display: none;
+}
+
+.select__option {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: var(--space-input-y) var(--space-input-x);
+  color: var(--color-main-blue);
+  background-color: var(--color-main-white);
+  cursor: pointer;
+  font: inherit;
+}
+
+.select__option:hover,
+.select__option--active {
+  background-color: var(--color-blue-12);
+}
+
+.select__option[aria-selected="true"] {
+  color: var(--color-main-white);
+  background-color: var(--color-main-blue);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select__indicator {
+    transition: none;
+  }
+}

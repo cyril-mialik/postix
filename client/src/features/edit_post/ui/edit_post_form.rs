@@ -6,10 +6,7 @@ use postix_core::post::PostResponse;
 use crate::{
     entities::post::{content_text, post_api},
     features::auth::AuthContext,
-    shared::{
-        block::{Block, Tag},
-        confirm_dialog::ConfirmDialog,
-    },
+    shared::ui::{block::Block, confirm_dialog::ConfirmDialog},
 };
 
 #[derive(Properties, PartialEq)]
@@ -128,7 +125,7 @@ pub fn edit_post_form(props: &EditPostFormProps) -> Html {
 
     html! {
         <>
-        <Block tag={Tag::Form} classes="create-post" onsubmit={on_submit}>
+        <Block classes="create-post">
             <label class="create-post__label" for="edit-post-title">{"Title"}</label>
             <input
                 id="edit-post-title"

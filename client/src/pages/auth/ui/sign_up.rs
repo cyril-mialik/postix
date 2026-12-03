@@ -2,18 +2,19 @@ use yew::prelude::*;
 
 use crate::{
     features::auth::SignUpForm,
-    features::main_menu::MainMenu,
-    shared::{body::Body, wrapper::Wrapper},
+    shared::ui::{page::Page},
+    widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar},
 };
 
 #[function_component(SignUp)]
 pub fn sign_up() -> Html {
     html! {
-        <Wrapper classes="page">
-            <MainMenu classes="page__head" />
-            <Body classes="page__body">
-                <SignUpForm />
-            </Body>
-        </Wrapper>
+        <Page
+            classes="page"
+            header={html! { <Navbar classes="page__navbar" /> }}
+            footer={html! { <Foobar classes="page__foobar" /> }}
+        >
+            <SignUpForm />
+        </Page>
     }
 }

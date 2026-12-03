@@ -1,7 +1,7 @@
 use yew::prelude::*;
 
 #[derive(Properties, PartialEq)]
-pub struct BodyProps {
+pub struct FooterProps {
     #[prop_or_default]
     pub children: Children,
 
@@ -9,13 +9,13 @@ pub struct BodyProps {
     pub classes: Classes,
 }
 
-#[function_component(Body)]
-pub fn body(props: &BodyProps) -> Html {
+#[function_component(Footer)]
+pub fn footer(props: &FooterProps) -> Html {
     html! {
-        <section class={classes!("body", props.classes.clone())}>
-            <div class="body__container">
+        <footer class={classes!("footer", props.classes.clone())}>
+            <div class="footer__container">
                 { props.children.clone() }
             </div>
-        </section>
+        </footer>
     }
 }

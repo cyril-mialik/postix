@@ -17,13 +17,15 @@ pub fn link<R: Routable + PartialEq + 'static>(props: &LinkProps<R>) -> Html {
     let current_route = use_route::<R>();
     let is_active = current_route.as_ref() == Some(&props.to);
 
-    let mut link_classes = classes!("link", props.classes.clone());
+    let mut link_classes = classes!("link");
+    link_classes.extend(props.classes.clone());
+
     if is_active {
         link_classes.push("link--active");
     }
 
     html! {
-        <RouterLink<R> to={props.to.clone()} classes={classes!("link", link_classes)}>
+        <RouterLink<R> to={props.to.clone()} classes={link_classes}>
             { props.children.clone() }
         </RouterLink<R>>
     }

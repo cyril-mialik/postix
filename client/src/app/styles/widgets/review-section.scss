@@ -138,19 +138,8 @@
   gap: 0.4rem;
 }
 
-.review-section__toolbar label {
-  color: var(--color-main-blue);
-  font-size: 0.83rem;
-  font-weight: 700;
-}
-
-.review-section__toolbar select {
-  min-height: 2.5rem;
-  padding: var(--space-4) 0.7rem;
-  color: var(--color-main-blue);
-  background: var(--color-main-white);
-  border: 1px solid var(--color-main-blue);
-  font: inherit;
+.review-section__toolbar .select {
+  width: min(100%, 18rem);
 }
 
 .review-section__comment-meta,

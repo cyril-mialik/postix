@@ -1,10 +1,13 @@
 @use "./wrapper";
-@use "./head";
-@use "./body";
 @use "./block";
 @use "./confirm-dialog";
 @use "./menu";
-@use "./menu-link";
 @use "./action";
 @use "./intro";
 @use "./link";
+@use "./select";
+@use "./copyright";
+@use "./header";
+@use "./content";
+@use "./footer";
+

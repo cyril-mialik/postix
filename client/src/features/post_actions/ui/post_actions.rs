@@ -5,7 +5,8 @@ use yew::prelude::*;
 use crate::{
     entities::post::post_api,
     features::auth::AuthContext,
-    shared::block::{Block, Tag},
+    shared::ui::block::Block,
+    shared::ui::select::{Select, SelectOption},
 };
 
 #[derive(Properties, PartialEq)]
@@ -90,10 +91,7 @@ pub fn post_actions(props: &PostActionsProps) -> Html {
 
     let on_reason = {
         let reason = reason.clone();
-        Callback::from(move |event: Event| {
-            let select: web_sys::HtmlSelectElement = event.target_unchecked_into();
-            reason.set(select.value());
-        })
+        Callback::from(move |value: String| reason.set(value))
     };
     let on_message = {
         let message = message.clone();
@@ -145,6 +143,14 @@ pub fn post_actions(props: &PostActionsProps) -> Html {
             });
         })
     };
+    let report_reason_options = vec![
+        SelectOption::new("spam", "Spam"),
+        SelectOption::new("abuse", "Abuse"),
+        SelectOption::new("nsfw", "NSFW"),
+        SelectOption::new("violence", "Violence"),
+        SelectOption::new("copyright", "Copyright"),
+        SelectOption::new("other", "Other"),
+    ];
 
     html! {
         <div class="post-actions">
@@ -168,20 +174,14 @@ pub fn post_actions(props: &PostActionsProps) -> Html {
                 <span class="post-actions__error" role="alert">{message}</span>
             }
             if *report_open {
-                <Block tag={Tag::Form} classes="post-actions__report-form" onsubmit={on_report}>
-                    <label for={format!("report-reason-{}", props.post_id)}>{"Reason"}</label>
-                    <select
+                <Block classes="post-actions__report-form">
+                    <Select
                         id={format!("report-reason-{}", props.post_id)}
+                        label="Reason"
                         value={(*reason).clone()}
-                        onchange={on_reason}
-                    >
-                        <option value="spam">{"Spam"}</option>
-                        <option value="abuse">{"Abuse"}</option>
-                        <option value="nsfw">{"NSFW"}</option>
-                        <option value="violence">{"Violence"}</option>
-                        <option value="copyright">{"Copyright"}</option>
-                        <option value="other">{"Other"}</option>
-                    </select>
+                        options={report_reason_options}
+                        on_change={on_reason}
+                    />
                     <label for={format!("report-message-{}", props.post_id)}>{"Details (optional)"}</label>
                     <textarea
                         id={format!("report-message-{}", props.post_id)}

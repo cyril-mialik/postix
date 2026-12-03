@@ -7,7 +7,7 @@ use postix_core::report::{CreateReportRequest, ReportReason};
 use serde::Deserialize;
 use serde_json::json;
 
-use crate::shared::ApiError;
+use crate::shared::api::errors::ApiError;
 
 const API_URL: &str = "/api";
 const PAGE_SIZE: usize = 20;

@@ -2,11 +2,7 @@ use postix_core::post::PostResponse;
 use yew::prelude::*;
 use yew_router::prelude::*;
 
-use crate::{
-    app::Route,
-    entities::post::content_preview,
-    shared::block::{Block, Tag},
-};
+use crate::{app::Route, entities::post::content_preview, shared::ui::block::Block};
 
 #[derive(Properties, PartialEq)]
 pub struct PostCardProps {
@@ -26,7 +22,7 @@ pub fn post_card(props: &PostCardProps) -> Html {
 
     html! {
         <Link<Route> to={Route::Post { id: post.id.to_string() }} classes="post-card__link">
-            <Block tag={Tag::Article} classes="post-card">
+            <Block classes="post-card">
                 <div class="post-card__meta">
                     if let Some(avatar) = &post.author_avatar {
                         <img class="post-card__avatar" src={avatar.clone()} alt="" loading="lazy" />

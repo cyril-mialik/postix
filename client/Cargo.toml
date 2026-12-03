@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 postix-core = { workspace = true }
+chrono = { workspace = true }
 yew = { version = "0.23", features = ["csr"] }
 yew-router = "0.20"
 gloo-net = { version = "0.6", features = ["http"] }
@@ -17,10 +18,14 @@ validator = { workspace = true }
 web-sys = { version = "0.3", features = [
   "Window",
   "Storage",
+  "console",
+  "FocusEvent",
+  "KeyboardEvent",
+  "MouseEvent",
   "HtmlInputElement",
-  "HtmlSelectElement",
   "HtmlTextAreaElement",
 ] }
+
 [profile.release]
 opt-level = "s"
 lto = true

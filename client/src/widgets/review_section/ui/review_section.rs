@@ -6,9 +6,10 @@ use postix_core::review::{ReviewReaction, ReviewResponse};
 use crate::{
     entities::review::review_api,
     features::auth::AuthContext,
-    shared::{
-        block::{Block, Tag},
+    shared::ui::{
+        block::Block,
         confirm_dialog::ConfirmDialog,
+        select::{Select, SelectOption},
     },
 };
 
@@ -161,11 +162,13 @@ pub fn review_section(props: &ReviewSectionProps) -> Html {
 
     let on_sort = {
         let sort = sort.clone();
-        Callback::from(move |event: Event| {
-            let select: web_sys::HtmlSelectElement = event.target_unchecked_into();
-            sort.set(ReviewSort::from_value(&select.value()));
-        })
+        Callback::from(move |value: String| sort.set(ReviewSort::from_value(&value)))
     };
+    let sort_options = vec![
+        SelectOption::new("newest", "Newest first"),
+        SelectOption::new("most_agreed", "Most agreed"),
+        SelectOption::new("most_disagreed", "Most disagreed"),
+    ];
 
     let mut ordered_reviews = (*reviews).clone();
     sort_reviews(&mut ordered_reviews, *sort);
@@ -450,11 +453,7 @@ pub fn review_section(props: &ReviewSectionProps) -> Html {
     };
 
     html! {
-        <Block
-            tag={Tag::Section}
-            classes="review-section"
-            aria_labelledby="review-section-heading"
-        >
+        <Block classes="review-section">
             <header class="review-section__header">
                 <h2 id="review-section-heading">{"Comments"}</h2>
             </header>
@@ -470,12 +469,13 @@ pub fn review_section(props: &ReviewSectionProps) -> Html {
                 }
                 if !reviews.is_empty() {
                     <div class="review-section__toolbar">
-                        <label for="review-sort">{"Sort comments"}</label>
-                        <select id="review-sort" value={sort.value()} onchange={on_sort}>
-                            <option value="newest">{"Newest first"}</option>
-                            <option value="most_agreed">{"Most agreed"}</option>
-                            <option value="most_disagreed">{"Most disagreed"}</option>
-                        </select>
+                        <Select
+                            id="review-sort"
+                            label="Sort comments"
+                            value={sort.value().to_owned()}
+                            options={sort_options}
+                            on_change={on_sort}
+                        />
                     </div>
                 }
             </div>
@@ -485,7 +485,7 @@ pub fn review_section(props: &ReviewSectionProps) -> Html {
                 <p class="review-section__empty">{"No comments yet."}</p>
             }
             if let Some(message) = &*error {
-                <Block classes="review-section__error block--error" role="alert">
+                <Block classes="review-section__error block--error">
                     <p>{message}</p>
                 </Block>
             }

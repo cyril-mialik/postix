@@ -1,0 +1,12 @@
+.content {
+  display: flex;
+}
+
+.content__container {
+  flex: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-padding);
+}
+

@@ -2,8 +2,8 @@ use yew::prelude::*;
 use yew_router::prelude::*;
 
 use super::{
-    routes::{switch, Route},
     Layout,
+    routes::{Route, switch},
 };
 use crate::features::auth::AuthProvider;
 

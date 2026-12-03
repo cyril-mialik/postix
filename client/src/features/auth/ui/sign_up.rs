@@ -5,7 +5,7 @@ use yew_router::prelude::*;
 use crate::{
     app::Route,
     features::auth::{auth_api, use_auth_form, AuthContext},
-    shared::{
+    shared::ui::{
         block::Block,
         button::{Button, ButtonType},
         input::{Input, InputType},

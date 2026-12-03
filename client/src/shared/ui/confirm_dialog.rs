@@ -1,6 +1,6 @@
 use yew::prelude::*;
 
-use crate::shared::block::{Block, Tag};
+use crate::shared::ui::block::Block;
 
 #[derive(Properties, PartialEq)]
 pub struct ConfirmDialogProps {
@@ -32,13 +32,7 @@ pub fn confirm_dialog(props: &ConfirmDialogProps) -> Html {
 
     html! {
         <div class="confirm-dialog__backdrop">
-            <Block
-                tag={Tag::Section}
-                classes="confirm-dialog"
-                role="dialog"
-                aria_modal="true"
-                aria_labelledby="confirm-dialog-title"
-            >
+            <Block classes="confirm-dialog">
                 <h2 id="confirm-dialog-title">{props.title.clone()}</h2>
                 <p>{props.message.clone()}</p>
                 <div class="confirm-dialog__actions">

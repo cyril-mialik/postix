@@ -25,11 +25,14 @@ pub enum Route {
     #[at("/search")]
     Search,
 
+    #[at("/profile")]
+    Profile,
+
     #[at("/profile/edit")]
     EditProfile,
 
-    #[at("/profile")]
-    Profile,
+    #[at("/posts/:id")]
+    Post { id: String },
 
     #[at("/posts/create")]
     CreatePost,
@@ -37,8 +40,6 @@ pub enum Route {
     #[at("/posts/:id/edit")]
     EditPost { id: String },
 
-    #[at("/posts/:id")]
-    Post { id: String },
 
     #[at("/auth/sign-in")]
     SignIn,

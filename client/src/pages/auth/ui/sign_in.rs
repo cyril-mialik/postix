@@ -2,19 +2,19 @@ use yew::prelude::*;
 
 use crate::{
     features::auth::SignInForm,
-    features::main_menu::MainMenu,
-    shared::{body::Body, wrapper::Wrapper},
+    shared::ui::page::Page,
+    widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar},
 };
 
 #[function_component(SignIn)]
 pub fn sign_in() -> Html {
     html! {
-        <Wrapper classes="page">
-            <MainMenu classes="page__head" />
-            <Body classes="page__body">
-                <SignInForm />
-            </Body>
-        </Wrapper>
+        <Page
+            classes="page"
+            header={html! { <Navbar classes="page__navbar" /> }}
+            footer={html! { <Foobar classes="page__foobar" /> }}
+        >
+            <SignInForm />
+        </Page>
     }
 }
-

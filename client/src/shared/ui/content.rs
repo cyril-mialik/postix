@@ -1,7 +1,7 @@
 use yew::prelude::*;
 
 #[derive(Properties, PartialEq)]
-pub struct HeadProps {
+pub struct BodyProps {
     #[prop_or_default]
     pub children: Children,
 
@@ -9,13 +9,13 @@ pub struct HeadProps {
     pub classes: Classes,
 }
 
-#[function_component(Head)]
-pub fn head(props: &HeadProps) -> Html {
+#[function_component(Content)]
+pub fn content(props: &BodyProps) -> Html {
     html! {
-        <header class={classes!("head", props.classes.clone())}>
-            <div class="head__container">
+        <section class={classes!("content", props.classes.clone())}>
+            <div class="content__container">
                 { props.children.clone() }
             </div>
-        </header>
+        </section>
     }
 }

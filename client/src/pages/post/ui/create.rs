@@ -4,8 +4,8 @@ use yew_router::prelude::*;
 use crate::{
     app::Route,
     features::create_post::CreatePostForm,
-    features::main_menu::MainMenu,
-    shared::{body::Body, intro::Intro, wrapper::Wrapper},
+    shared::ui::{intro::Intro, page::Page},
+    widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar},
 };
 use postix_core::post::PostPublicationStatus;
 
@@ -21,19 +21,20 @@ pub fn post_create() -> Html {
     });
 
     html! {
-        <Wrapper classes="page create-post-page">
-            <MainMenu classes="page__head" />
-            <Body classes="page__body create-post-page__body">
-                <div class="create-post-page__content">
-                    <Intro
-                        classes="page__intro"
-                        subtitle="NEW STORY"
-                        title="Write for Postix"
-                        description="Share a quick thought or take the time to tell the whole story."
-                    />
-                    <CreatePostForm {on_created} />
-                </div>
-            </Body>
-        </Wrapper>
+        <Page
+            classes="page"
+            header={html! { <Navbar classes="page__navbar" /> }}
+            footer={html! { <Foobar classes="page__foobar" /> }}
+        >
+            <div class="create-post-page__content">
+                <Intro
+                    classes="page__intro"
+                    subtitle="New story"
+                    title="Write for Postix"
+                    description="Share a quick thought or take the time to tell the whole story."
+                />
+                <CreatePostForm {on_created} />
+            </div>
+        </Page>
     }
 }

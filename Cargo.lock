@@ -453,6 +453,7 @@ dependencies = [
 name = "client"
 version = "0.1.0"
 dependencies = [
+ "chrono",
  "gloo-net 0.6.0",
  "gloo-utils",
  "postix-core",

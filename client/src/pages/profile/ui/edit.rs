@@ -7,13 +7,9 @@ use postix_core::user::UserResponse;
 use crate::{
     app::Route,
     entities::user::user_api,
-    features::{auth::AuthContext, edit_profile::EditProfileForm, main_menu::MainMenu},
-    shared::{
-        block::{Block, Tag},
-        body::Body,
-        intro::Intro,
-        wrapper::Wrapper,
-    },
+    features::{auth::AuthContext, edit_profile::EditProfileForm},
+    shared::ui::{block::Block, intro::Intro, page::Page},
+    widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar},
 };
 
 #[function_component(ProfileEdit)]
@@ -65,33 +61,34 @@ pub fn profile_edit() -> Html {
     };
 
     html! {
-        <Wrapper classes="page">
-            <MainMenu classes="page__head" />
-            <Body classes="page__body">
-                <Intro
-                    classes="page__intro"
-                    subtitle="YOUR ACCOUNT"
-                    title="Edit profile"
-                    description="Update the details associated with your Postix account."
-                />
-                if *loading {
-                    <Block><p role="status">{"Loading profile..."}</p></Block>
-                }
-                if let Some(message) = &*error {
-                    <Block classes="profile__error block--error">
-                        <p role="alert">{message}</p>
-                    </Block>
-                }
-                if let Some(user) = &*user {
-                    <Block tag={Tag::Section}>
-                        <EditProfileForm
-                            user={user.clone()}
-                            on_saved={on_saved.clone()}
-                            on_cancel={on_cancel.clone()}
-                        />
-                    </Block>
-                }
-            </Body>
-        </Wrapper>
+        <Page
+            classes="page"
+            header={html! { <Navbar classes="page__navbar" /> }}
+            footer={html! { <Foobar classes="page__foobar" /> }}
+        >
+            <Intro
+                classes="page__intro"
+                subtitle="Your account"
+                title="Edit profile"
+                description="Update the details associated with your Postix account."
+            />
+            if *loading {
+                <Block><p role="status">{"Loading profile..."}</p></Block>
+            }
+            if let Some(message) = &*error {
+                <Block classes="profile__error block--error">
+                    <p role="alert">{message}</p>
+                </Block>
+            }
+            if let Some(user) = &*user {
+                <Block>
+                    <EditProfileForm
+                        user={user.clone()}
+                        on_saved={on_saved.clone()}
+                        on_cancel={on_cancel.clone()}
+                    />
+                </Block>
+            }
+        </Page>
     }
 }

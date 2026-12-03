@@ -3,11 +3,7 @@ use yew::prelude::*;
 
 use postix_core::post::PostRatingSummary;
 
-use crate::{
-    entities::post::post_api,
-    features::auth::AuthContext,
-    shared::block::{Block, Tag},
-};
+use crate::{entities::post::post_api, features::auth::AuthContext, shared::ui::block::Block};
 
 #[derive(Properties, PartialEq)]
 pub struct PostRatingProps {
@@ -107,18 +103,14 @@ pub fn post_rating(props: &PostRatingProps) -> Html {
         "No ratings yet".to_owned()
     } else {
         format!(
-            "{:.1} / 5 · {} ratings",
+            "{:.1} / 5.0 · {} ratings",
             summary.rating_sum as f64 / summary.rating_count as f64,
             summary.rating_count
         )
     };
 
     html! {
-        <Block
-            tag={Tag::Section}
-            classes="post-rating"
-            aria_labelledby="post-rating-heading"
-        >
+        <Block classes="post-rating">
             <div class="post-rating__summary">
                 <h2 id="post-rating-heading">{"Story rating"}</h2>
                 <p aria-live="polite">
@@ -147,7 +139,7 @@ pub fn post_rating(props: &PostRatingProps) -> Html {
                 })}
             </div>
             if let Some(message) = &*error {
-                <Block classes="post-rating__error block--error" role="alert">
+                <Block classes="post-rating__error block--error">
                     <p>{message}</p>
                 </Block>
             }
