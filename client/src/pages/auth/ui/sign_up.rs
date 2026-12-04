@@ -2,7 +2,7 @@ use yew::prelude::*;
 
 use crate::{
     features::auth::SignUpForm,
-    shared::ui::{page::Page},
+    shared::ui::{container::Container, page::Page},
     widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar},
 };
 
@@ -14,7 +14,9 @@ pub fn sign_up() -> Html {
             header={html! { <Navbar classes="page__navbar" /> }}
             footer={html! { <Foobar classes="page__foobar" /> }}
         >
-            <SignUpForm />
+            <Container classes="page__sign-up">
+                <SignUpForm />
+            </Container>
         </Page>
     }
 }

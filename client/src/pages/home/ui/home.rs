@@ -1,7 +1,7 @@
 use yew::prelude::*;
 
 use crate::{
-    shared::ui::{intro::Intro, page::Page},
+    shared::ui::{container::Container, intro::Intro, page::Page},
     widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar, post_feed::PostFeed},
 };
 
@@ -13,14 +13,16 @@ pub fn home() -> Html {
             header={html! { <Navbar classes="page__navbar" /> }}
             footer={html! { <Foobar classes="page__foobar" /> }}
         >
-            <Intro
-                classes="page__intro"
-                subtitle="Postix journal"
-                title="Ideas worth sharing."
-                description="Short thoughts and long-form stories, all in one place."
-            />
+            <Container classes="page__home">
+                <Intro
+                    classes="page__intro"
+                    subtitle="Postix journal"
+                    title="Ideas worth sharing."
+                    description="Short thoughts and long-form stories, all in one place."
+                />
 
-            <PostFeed />
+                <PostFeed />
+            </Container>
         </Page>
     }
 }

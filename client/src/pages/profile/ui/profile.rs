@@ -15,7 +15,7 @@ use crate::{
     },
     features::auth::{AuthContext, auth_api},
     shared::ui::{
-        block::Block, confirm_dialog::ConfirmDialog, copyright::Copyright, intro::Intro, page::Page,
+        block::Block, confirm_dialog::ConfirmDialog, intro::Intro, page::Page,
     },
     widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar},
 };

@@ -11,9 +11,3 @@
   border-color: var(--color-main-red);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .block {
-    transition: none;
-  }
-}
-
