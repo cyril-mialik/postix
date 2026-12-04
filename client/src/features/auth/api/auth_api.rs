@@ -43,6 +43,7 @@ pub async fn refresh_access_token() -> Result<String, RefreshError> {
         .json()
         .await
         .map_err(|error| RefreshError::Unavailable(error.to_string()))?;
+
     Ok(auth.access_token)
 }
 

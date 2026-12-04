@@ -1,6 +1,7 @@
 pub mod block;
 pub mod button;
 pub mod confirm_dialog;
+pub mod container;
 pub mod content;
 pub mod copyright;
 pub mod footer;
@@ -12,4 +13,3 @@ pub mod menu;
 pub mod page;
 pub mod select;
 pub mod wrapper;
-pub mod container;

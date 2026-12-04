@@ -19,7 +19,7 @@ pub enum Route {
     #[at("/about")]
     About,
 
-    #[at("/")]
+    #[at("/home")]
     Home,
 
     #[at("/search")]

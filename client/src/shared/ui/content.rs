@@ -13,9 +13,7 @@ pub struct BodyProps {
 pub fn content(props: &BodyProps) -> Html {
     html! {
         <section class={classes!("content", props.classes.clone())}>
-            <div class="content__container">
-                { props.children.clone() }
-            </div>
+            { props.children.clone() }
         </section>
     }
 }

@@ -4,10 +4,13 @@ use yew_router::prelude::*;
 
 use crate::{
     app::Route,
-    features::auth::{auth_api, use_auth_form, AuthContext},
+    features::auth::{AuthContext, auth_api, use_auth_form},
     shared::ui::{
         block::Block,
         button::{Button, ButtonType},
+        container::Container,
+        footer::Footer,
+        header::Header,
         input::{Input, InputType},
     },
 };
@@ -16,31 +19,31 @@ use crate::{
 pub fn sign_in_form() -> Html {
     let auth = use_context::<AuthContext>().expect("AuthContext not found");
     let navigator = use_navigator().unwrap();
-    let (form_state, on_email, on_password, on_error, on_loading) = use_auth_form();
+    let form = use_auth_form();
 
     let on_submit = {
-        let auth = auth.clone();
-        let form_state = form_state.clone();
-        let on_error = on_error.clone();
-        let on_loading = on_loading.clone();
-        let navigator = navigator.clone();
+        let state = form.state.clone();
+        let on_loading = form.on_loading.clone();
+        let on_error = form.on_error.clone();
 
         Callback::from(move |e: SubmitEvent| {
             e.prevent_default();
-            if form_state.loading {
+
+            if state.loading {
                 return;
             }
 
-            let email = form_state.email.clone();
-            let password = form_state.password.clone();
+            let email = state.email.clone();
+            let password = state.password.clone();
+
+            let on_loading = on_loading.clone();
+            let on_error = on_error.clone();
+
+            let navigator = navigator.clone();
+            let auth = auth.clone();
 
             on_loading.emit(true);
             on_error.emit(None);
-
-            let auth = auth.clone();
-            let on_error = on_error.clone();
-            let on_loading = on_loading.clone();
-            let navigator = navigator.clone();
 
             spawn_local(async move {
                 match auth_api::sign_in(email, password).await {
@@ -52,6 +55,7 @@ pub fn sign_in_form() -> Html {
                         on_error.emit(Some(err));
                     }
                 }
+
                 on_loading.emit(false);
             });
         })
@@ -59,29 +63,25 @@ pub fn sign_in_form() -> Html {
 
     html! {
         <Block classes="auth-form">
-            <form class="sign-in-form" onsubmit={on_submit}>
-                <header class="auth-form__header">
-                    <p class="auth-form__eyebrow">{"Welcome back"}</p>
+            <form class="auth-form__form" onsubmit={on_submit}>
+                <Header classes="auth-form__header">
+                    <p class="auth-form__subtitle">{"Welcome back"}</p>
                     <h1 class="auth-form__title">{"Sign in to Postix"}</h1>
                     <p class="auth-form__description">{"Continue reading and sharing your stories."}</p>
-                </header>
+                </Header>
 
-                if let Some(err) = &form_state.error {
-                    <p class="auth-form__error blueprint-block blueprint-block--error" role="alert" aria-live="polite">{ err }</p>
-                }
-
-                <div class="auth-form__fields">
+                <Container classes="auth-form__fields">
                     <Input
                         id="sign-in-email"
                         name="email"
                         label="Email"
                         input_type={InputType::Email}
-                        value={form_state.email.clone()}
+                        value={form.state.email.clone()}
                         placeholder="you@example.com"
                         autocomplete="email"
                         required={true}
-                        disabled={form_state.loading}
-                        on_change={on_email}
+                        disabled={form.state.loading}
+                        on_change={form.on_email}
                     />
 
                     <Input
@@ -89,29 +89,34 @@ pub fn sign_in_form() -> Html {
                         name="password"
                         label="Password"
                         input_type={InputType::Password}
-                        value={form_state.password.clone()}
+                        value={form.state.password.clone()}
                         placeholder="Your password"
                         autocomplete="current-password"
                         required={true}
-                        disabled={form_state.loading}
+                        disabled={form.state.loading}
                         min_length={1}
-                        on_change={on_password}
+                        on_change={form.on_password}
                     />
-                </div>
 
-                <Button
-                    label={if form_state.loading { "Signing in..." } else { "Sign in" }}
-                    button_type={ButtonType::Submit}
-                    disabled={form_state.loading}
-                    classes="auth-form__submit"
-                />
+                    if let Some(err) = &form.state.error {
+                        <p class="auth-form__error" role="alert" aria-live="polite">{ err }</p>
+                    }
 
-                <p class="auth-form__footer">
-                    {"New to Postix? "}
+                    <Button
+                        label={if form.state.loading { "Signing in..." } else { "Sign in" }}
+                        button_type={ButtonType::Submit}
+                        disabled={form.state.loading}
+                        classes="auth-form__submit"
+                    />
+                </Container>
+
+
+                <Footer classes="auth-form__footer">
+                    <span class="auth-form__footer-text">{"New to Postix?"}</span>
                     <Link<Route> to={Route::SignUp} classes="auth-form__link">
                         {"Create an account"}
                     </Link<Route>>
-                </p>
+                </Footer>
             </form>
         </Block>
     }

@@ -13,9 +13,7 @@ pub struct FooterProps {
 pub fn footer(props: &FooterProps) -> Html {
     html! {
         <footer class={classes!("footer", props.classes.clone())}>
-            <div class="footer__container">
-                { props.children.clone() }
-            </div>
+            { props.children.clone() }
         </footer>
     }
 }

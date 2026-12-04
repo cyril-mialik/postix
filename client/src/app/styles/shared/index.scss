@@ -1,8 +1,8 @@
 @use "./wrapper";
+@use "./page";
 @use "./block";
 @use "./confirm-dialog";
 @use "./menu";
-@use "./action";
 @use "./intro";
 @use "./link";
 @use "./select";
@@ -11,3 +11,5 @@
 @use "./content";
 @use "./footer";
 @use "./container";
+@use "./button";
+@use "./input";

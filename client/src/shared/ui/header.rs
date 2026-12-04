@@ -13,9 +13,7 @@ pub struct HeaderProps {
 pub fn header(props: &HeaderProps) -> Html {
     html! {
         <header class={classes!("header", props.classes.clone())}>
-            <div class="header__container">
-                { props.children.clone() }
-            </div>
+            { props.children.clone() }
         </header>
     }
 }

@@ -1,39 +1,9 @@
 .page {
-  flex: auto;
   display: flex;
 }
 
-.page__header {
-  flex: 0 0 4rem;
-  display: flex;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
-.page__header-container {
-  flex: auto;
-  display: flex;
-}
-
-.page__content {
-  flex: 1 0 auto;
+.page__sign-in,
+.page__sign-up {
   display: flex;
   justify-content: center;
-  min-width: 0;
-}
-
-.page__content-container {
-  flex: auto;
-  display: flex;
-}
-
-.page__footer {
-  flex: 0 0 2rem;
-  display: flex;
-}
-
-.page__footer-container {
-  flex: auto;
-  display: flex;
 }

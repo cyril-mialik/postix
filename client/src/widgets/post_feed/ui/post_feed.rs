@@ -4,7 +4,7 @@ use yew::prelude::*;
 use crate::{
     entities::post::{PostCard, SearchField, matches_query_in_field, post_api},
     features::{auth::AuthContext, post_actions::PostActions},
-    shared::ui::block::Block,
+    shared::ui::container::Container,
 };
 
 const PAGE_SIZE: usize = 20;
@@ -135,12 +135,14 @@ pub fn post_feed(props: &PostFeedProps) -> Html {
         "month" => Some(now - 60 * 60 * 24 * 30),
         _ => None,
     };
+
     let mut visible_posts = posts
         .iter()
         .filter(|post| matches_query_in_field(post, query, props.search_field))
         .filter(|post| cutoff.map_or(true, |cutoff| post.created_at.timestamp() >= cutoff))
         .cloned()
         .collect::<Vec<_>>();
+
     if props.sort == "popular" {
         visible_posts.sort_by_key(|post| {
             i64::from(post.views_count)
@@ -151,23 +153,27 @@ pub fn post_feed(props: &PostFeedProps) -> Html {
     } else {
         visible_posts.sort_by(|left, right| right.created_at.cmp(&left.created_at));
     }
+
     html! {
-        <Block classes="post-feed">
+        <section classes="post-feed">
             if *loading {
-                <Block classes="post-feed__status">
+                <Container classes="post-feed__status">
                     <p role="status">{"Loading stories..."}</p>
-                </Block>
+                </Container>
             }
+
             if let Some(message) = &*error {
-                <Block classes="post-feed__error block--error">
+                <Container classes="post-feed__error block--error">
                     <p role="alert">{message}</p>
-                </Block>
+                </Container>
             }
+
             if !*loading && error.is_none() && visible_posts.is_empty() {
-                <Block classes="post-feed__empty">
+                <Container classes="post-feed__empty">
                     <p>{if query.is_empty() { "No stories yet. Be the first to publish one." } else { "No stories match your search." }}</p>
-                </Block>
+                </Container>
             }
+
             {for visible_posts.into_iter().map(|post| {
                 let post_id = post.id.to_string();
                 let is_bookmarked = bookmarked_ids.iter().any(|id| id == &post_id);
@@ -178,6 +184,7 @@ pub fn post_feed(props: &PostFeedProps) -> Html {
                     </div>
                 }
             })}
+
             if *has_more {
                 <button
                     class="post-feed__more"
@@ -188,6 +195,6 @@ pub fn post_feed(props: &PostFeedProps) -> Html {
                     {if *loading_more { "Loading..." } else { "Load more stories" }}
                 </button>
             }
-        </Block>
+        </section>
     }
 }
