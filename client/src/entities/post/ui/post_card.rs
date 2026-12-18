@@ -47,13 +47,14 @@ pub fn post_card(props: &PostCardProps) -> Html {
                             "No ratings yet".to_owned()
                         } else {
                             format!(
-                                "{:.1} / 5 · {} ratings",
+                                "{:.1} / 5.0 · {} ratings",
                                 post.rating_sum as f64 / post.rating_count as f64,
                                 post.rating_count
                             )
                         }}
                     </span>
                 </div>
+
             </Block>
         </Link<Route>>
     }

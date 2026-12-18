@@ -6,7 +6,11 @@ use postix_core::post::PostPublicationStatus;
 use crate::{
     entities::post::post_api,
     features::auth::AuthContext,
-    shared::ui::{block::Block, confirm_dialog::ConfirmDialog},
+    shared::ui::{
+        block::Block,
+        button::{Button, ButtonType},
+        confirm_dialog::ConfirmDialog,
+    },
 };
 
 #[derive(Properties, PartialEq)]
@@ -185,17 +189,18 @@ pub fn create_post_form(props: &CreatePostFormProps) -> Html {
                 }
                 <div class="create-post__actions">
                     <div class="create-post__buttons">
-                        <button
-                            class="create-post__draft"
-                            type="button"
+                        <Button
+                            classes="create-post__draft"
+                            label="Save as draft"
                             disabled={*loading}
                             onclick={on_save_draft}
-                        >
-                            {"Save as draft"}
-                        </button>
-                        <button class="create-post__submit action--green" type="submit" disabled={*loading}>
-                            {"Publish story"}
-                        </button>
+                        />
+                        <Button
+                            classes="create-post__submit"
+                            label="Publish story"
+                            button_type={ButtonType::Submit}
+                            disabled={*loading}
+                        />
                     </div>
                     <span class="create-post__hint">{"Choose whether to publish your story or save it as a draft."}</span>
                 </div>

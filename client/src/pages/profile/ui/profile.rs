@@ -14,7 +14,10 @@ use crate::{
         user::user_api,
     },
     features::auth::{AuthContext, auth_api},
-    shared::ui::{block::Block, confirm_dialog::ConfirmDialog, intro::Intro, page::Page},
+    shared::ui::{
+        block::Block, button::Button, confirm_dialog::ConfirmDialog, container::Container,
+        intro::Intro, page::Page,
+    },
     widgets::{foobar::ui::foobar::Foobar, navbar::ui::navbar::Navbar},
 };
 
@@ -184,122 +187,125 @@ pub fn profile() -> Html {
             header={html! { <Navbar classes="page__navbar" /> }}
             footer={html! { <Foobar classes="page__foobar" /> }}
         >
-            <Intro
-                classes="page__intro"
-                subtitle="Your account"
-                title="Profile"
-                description="Manage your account and keep track of your published stories and drafts."
-            />
+            <Container>
+                <Intro
+                    classes="page__intro"
+                    subtitle="Your account"
+                    title="Profile"
+                    description="Manage your account and keep track of your published stories and drafts."
+                />
 
-            if *loading {
-                <Block><p role="status">{"Loading profile..."}</p></Block>
-            }
-            if let Some(message) = &*error {
-                <Block classes="profile__error block--error">
-                    <p role="alert">{message}</p>
-                </Block>
-            }
-            if let Some(user) = &*user {
-                <Block classes="profile__card">
-                    <div class="profile__actions">
-                        <button type="button" class="action--green" onclick={on_edit_profile}>
-                            {"Edit profile"}
-                        </button>
-                        <button
-                            type="button"
-                            class="profile__sign-out action--red"
-                            disabled={*signing_out}
-                            onclick={on_open_sign_out}
-                        >
-                            {"Sign out"}
-                        </button>
-                    </div>
-                    if let Some(avatar) = &user.avatar {
-                        <img class="profile__avatar" src={avatar.clone()} alt="" />
-                    } else {
-                        <div class="profile__avatar" aria-hidden="true">
-                            {user.username.chars().next().unwrap_or('P').to_uppercase().to_string()}
-                        </div>
-                    }
-                    <div class="profile__identity">
-                        <h2>{format!("@{}", user.username)}</h2>
-                        <p>{user.email.clone()}</p>
-                        if user.first_name.is_some() || user.last_name.is_some() {
-                            <p>{format!("{} {}", user.first_name.as_deref().unwrap_or(""), user.last_name.as_deref().unwrap_or("")).trim().to_owned()}</p>
-                        }
-                    </div>
-                    <dl class="profile__stats">
-                        <div><dt>{"Stories"}</dt><dd>{user.posts_count}</dd></div>
-                        <div><dt>{"Reads"}</dt><dd>{user.total_views_count}</dd></div>
-                        <div><dt>{"Followers"}</dt><dd>{user.followers_count}</dd></div>
-                        <div><dt>{"Following"}</dt><dd>{user.following_count}</dd></div>
-                    </dl>
-                </Block>
-                <section class="profile__stories" aria-labelledby="profile-stories-heading">
-                    <Block classes="profile__stories-header">
-                        <h2 id="profile-stories-heading">{"Your stories"}</h2>
-                        <div class="profile__tabs" role="tablist" aria-label="Your stories">
-                            <button
-                                type="button"
-                                role="tab"
-                                aria-selected={if *active_tab == PostPublicationStatus::Published { "true" } else { "false" }}
-                                class={classes!(
-                                    "profile__tab",
-                                    if *active_tab == PostPublicationStatus::Published { "action--active" } else { "" }
-                                )}
-                                onclick={on_published_tab}
-                            >
-                                {"Published"}
-                            </button>
-                            <button
-                                type="button"
-                                role="tab"
-                                aria-selected={if *active_tab == PostPublicationStatus::Draft { "true" } else { "false" }}
-                                class={classes!(
-                                    "profile__tab",
-                                    if *active_tab == PostPublicationStatus::Draft { "action--active" } else { "" }
-                                )}
-                                onclick={on_draft_tab}
-                            >
-                                {"Draft"}
-                            </button>
-                        </div>
-                    </Block>
-                    if !*loading && posts.is_empty() && error.is_none() {
-                        <Block classes="profile__stories-empty">
-                            <p>{if *active_tab == PostPublicationStatus::Published {
-                                "You haven't published any stories yet."
-                            } else {
-                                "You don't have any drafts yet."
-                            }}</p>
-                        </Block>
-                    } else {
-                        {for posts.iter().cloned().map(|post| html! {
-                            <PostCard post={post.clone()} key={post.id.to_string()} />
-                        })}
-                    }
-                    if *has_more {
-                        <button
-                            type="button"
-                            disabled={*loading_more}
-                            onclick={on_load_more}
-                        >
-                            {if *loading_more { "Loading..." } else { "Load more stories" }}
-                        </button>
-                    }
-                </section>
-                if *confirm_sign_out {
-                    <ConfirmDialog
-                        title="Sign out?"
-                        message="You will need to sign in again to access your profile."
-                        confirm_label="Sign out"
-                        confirm_classes="action--red"
-                        busy={*signing_out}
-                        on_confirm={on_confirm_sign_out}
-                        on_cancel={on_cancel_sign_out}
-                    />
+                if *loading {
+                    <Block><p role="status">{"Loading profile..."}</p></Block>
                 }
-            }
+                if let Some(message) = &*error {
+                    <Block classes="profile__error block--error">
+                        <p role="alert">{message}</p>
+                    </Block>
+                }
+                if let Some(user) = &*user {
+                    <Block classes="profile__card">
+                        <div class="profile__actions">
+                            <Button
+                                classes="action--green"
+                                onclick={on_edit_profile}
+                                label="Edit profile"
+                            >
+                            </Button>
+                            <Button
+                                classes="profile__sign-out action--red"
+                                disabled={*signing_out}
+                                onclick={on_open_sign_out}
+                                label="Sign out"
+                            />
+                        </div>
+                        if let Some(avatar) = &user.avatar {
+                            <img class="profile__avatar" src={avatar.clone()} alt="" />
+                        } else {
+                            <div class="profile__avatar" aria-hidden="true">
+                                {user.username.chars().next().unwrap_or('P').to_uppercase().to_string()}
+                            </div>
+                        }
+                        <div class="profile__identity">
+                            <h2>{format!("@{}", user.username)}</h2>
+                            <p>{user.email.clone()}</p>
+                            if user.first_name.is_some() || user.last_name.is_some() {
+                                <p>{format!("{} {}", user.first_name.as_deref().unwrap_or(""), user.last_name.as_deref().unwrap_or("")).trim().to_owned()}</p>
+                            }
+                        </div>
+                        <dl class="profile__stats">
+                            <div><dt>{"Stories"}</dt><dd>{user.posts_count}</dd></div>
+                            <div><dt>{"Reads"}</dt><dd>{user.total_views_count}</dd></div>
+                            <div><dt>{"Followers"}</dt><dd>{user.followers_count}</dd></div>
+                            <div><dt>{"Following"}</dt><dd>{user.following_count}</dd></div>
+                        </dl>
+                    </Block>
+                    <section class="profile__stories" aria-labelledby="profile-stories-heading">
+                        <Block classes="profile__stories-header">
+                            <h2 id="profile-stories-heading">{"Your stories"}</h2>
+                            <div class="profile__tabs" role="tablist" aria-label="Your stories">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={if *active_tab == PostPublicationStatus::Published { "true" } else { "false" }}
+                                    class={classes!(
+                                        "profile__tab",
+                                        if *active_tab == PostPublicationStatus::Published { "action--active" } else { "" }
+                                    )}
+                                    onclick={on_published_tab}
+                                >
+                                    {"Published"}
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={if *active_tab == PostPublicationStatus::Draft { "true" } else { "false" }}
+                                    class={classes!(
+                                        "profile__tab",
+                                        if *active_tab == PostPublicationStatus::Draft { "action--active" } else { "" }
+                                    )}
+                                    onclick={on_draft_tab}
+                                >
+                                    {"Draft"}
+                                </button>
+                            </div>
+                        </Block>
+                        if !*loading && posts.is_empty() && error.is_none() {
+                            <Block classes="profile__stories-empty">
+                                <p>{if *active_tab == PostPublicationStatus::Published {
+                                    "You haven't published any stories yet."
+                                } else {
+                                    "You don't have any drafts yet."
+                                }}</p>
+                            </Block>
+                        } else {
+                            {for posts.iter().cloned().map(|post| html! {
+                                <PostCard post={post.clone()} key={post.id.to_string()} />
+                            })}
+                        }
+                        if *has_more {
+                            <button
+                                type="button"
+                                disabled={*loading_more}
+                                onclick={on_load_more}
+                            >
+                                {if *loading_more { "Loading..." } else { "Load more stories" }}
+                            </button>
+                        }
+                    </section>
+                    if *confirm_sign_out {
+                        <ConfirmDialog
+                            title="Sign out?"
+                            message="You will need to sign in again to access your profile."
+                            confirm_label="Sign out"
+                            confirm_classes="action--red"
+                            busy={*signing_out}
+                            on_confirm={on_confirm_sign_out}
+                            on_cancel={on_cancel_sign_out}
+                        />
+                    }
+                }
+            </Container>
         </Page>
     }
 }
